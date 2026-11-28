@@ -1,0 +1,210 @@
+================================================================================
+Imports, namespaces and open
+================================================================================
+
+import Std.Data.HashMap
+open Std (HashMap)
+
+namespace Bob
+
+end Bob
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import
+    (identifier))
+  (open
+    (identifier)
+    (identifier))
+  (namespace
+    (identifier))
+  (end
+    (identifier)))
+
+================================================================================
+Structure with fields and deriving
+================================================================================
+
+structure Clock where
+  hour   : Fin 24
+  minute : Fin 60
+  deriving BEq, Repr
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (structure
+      (identifier)
+      (structure_field
+        (identifier)
+        (application
+          (identifier)
+          (number)))
+      (structure_field
+        (identifier)
+        (application
+          (identifier)
+          (number)))
+      (deriving
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Structure with a private constructor
+================================================================================
+
+structure Triangle where
+  private mk ::
+  rows : IO.Ref (Array (Array Nat))
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (structure
+      (identifier)
+      (constructor_name
+        (modifier)
+        (identifier))
+      (structure_field
+        (identifier)
+        (application
+          (identifier)
+          (parenthesized_expression
+            (application
+              (identifier)
+              (parenthesized_expression
+                (application
+                  (identifier)
+                  (identifier))))))))))
+
+================================================================================
+Inductive type
+================================================================================
+
+inductive Tree (α : Type) : Type where
+  | leaf
+  | branch (value : α) (left right : Tree α)
+  | C2 | C3
+  deriving BEq, Repr
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (inductive
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (constructor
+        (identifier))
+      (constructor
+        (identifier)
+        (explicit_binder
+          (identifier)
+          (identifier))
+        (explicit_binder
+          (identifier)
+          (identifier)
+          (application
+            (identifier)
+            (identifier))))
+      (constructor
+        (identifier))
+      (constructor
+        (identifier))
+      (deriving
+        (identifier)
+        (identifier)))))
+
+================================================================================
+Instance with fields
+================================================================================
+
+instance : BEq Clock where
+  beq clock1 clock2 := clock1.hour == clock2.hour
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (instance
+      (application
+        (identifier)
+        (identifier))
+      (where_clause
+        (where_declaration
+          (identifier)
+          (identifier)
+          (identifier)
+          (binary_expression
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+Class
+================================================================================
+
+class Partition (α : Type) (C: Type) where
+  keep : (α → Bool) → C → C
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (structure
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (structure_field
+        (identifier)
+        (binary_expression
+          (parenthesized_expression
+            (binary_expression
+              (identifier)
+              (identifier)))
+          (binary_expression
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+Hash commands and variables
+================================================================================
+
+variable {α σ : Type} [BEq α]
+
+#eval twoFer none
+#guard f 1 == 2
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (variable
+    (implicit_binder
+      (identifier)
+      (identifier)
+      (identifier))
+    (instance_binder
+      (application
+        (identifier)
+        (identifier))))
+  (hash_command
+    (hash_keyword)
+    (application
+      (identifier)
+      (identifier)))
+  (hash_command
+    (hash_keyword)
+    (binary_expression
+      (application
+        (identifier)
+        (number))
+      (number))))

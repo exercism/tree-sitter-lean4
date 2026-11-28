@@ -1,0 +1,19 @@
+================================================================================
+Comments
+================================================================================
+
+-- A line comment
+/-- A doc comment -/
+def f := /- nested /- block -/ comment -/ 1 -- trailing
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (block_comment)
+  (declaration
+    (definition
+      (identifier)
+      (block_comment)
+      (number)))
+  (comment))

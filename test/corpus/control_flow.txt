@@ -1,0 +1,346 @@
+================================================================================
+If, then and else
+================================================================================
+
+def score (x : Float) : Int :=
+  if x > 10 then 0
+  else if h : x > 5 then 1
+  else
+    10
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (block
+        (if_expression
+          (binary_expression
+            (identifier)
+            (number))
+          (number)
+          (if_expression
+            (identifier)
+            (binary_expression
+              (identifier)
+              (number))
+            (number)
+            (block
+              (number))))))))
+
+================================================================================
+Else followed by the rest of the block
+================================================================================
+
+def clean (phrase : String) : Option String :=
+  if phrase.isEmpty then
+    none
+  else
+
+  let digits := phrase.length
+  some digits
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (application
+        (identifier)
+        (identifier))
+      (block
+        (if_expression
+          (identifier)
+          (block
+            (identifier))
+          (block
+            (let_statement
+              (identifier)
+              (identifier))
+            (application
+              (identifier)
+              (identifier))))))))
+
+================================================================================
+Match with shared bodies and named discriminant
+================================================================================
+
+def value : Card -> Nat
+  | .C2 | .C3 => 0
+  | .CJ => 1
+
+def go (n : Nat) : Nat :=
+  match h : table.find? n, n with
+  | none, _ => 0
+  | some (v, s), _ =>
+    v
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (identifier)
+        (identifier))
+      (match_alternatives
+        (match_alternative
+          (dot_identifier)
+          (dot_identifier)
+          (number))
+        (match_alternative
+          (dot_identifier)
+          (number)))))
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (block
+        (match_expression
+          (match_discriminant
+            (identifier)
+            (application
+              (identifier)
+              (identifier)))
+          (match_discriminant
+            (identifier))
+          (match_alternatives
+            (match_alternative
+              (identifier)
+              (hole)
+              (number))
+            (match_alternative
+              (application
+                (identifier)
+                (tuple
+                  (identifier)
+                  (identifier)))
+              (hole)
+              (block
+                (identifier)))))))))
+
+================================================================================
+Do notation
+================================================================================
+
+def response (heyBob : String) : String := Id.run do
+  let mut empty := true
+  for c in heyBob.toList.filter (fun c => c > ' ') do
+    empty := false
+    if c == '?' then question := true
+  while empty do
+    empty := false
+  let x ← readLine
+  return "Whatever."
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (application
+        (identifier)
+        (do_expression
+          (block
+            (let_statement
+              (identifier)
+              (identifier))
+            (for_statement
+              (identifier)
+              (application
+                (identifier)
+                (parenthesized_expression
+                  (fun
+                    (identifier)
+                    (binary_expression
+                      (identifier)
+                      (char)))))
+              (block
+                (assignment
+                  (identifier)
+                  (identifier))
+                (if_expression
+                  (binary_expression
+                    (identifier)
+                    (char))
+                  (assignment
+                    (identifier)
+                    (identifier)))))
+            (while_statement
+              (identifier)
+              (block
+                (assignment
+                  (identifier)
+                  (identifier))))
+            (let_statement
+              (identifier)
+              (identifier))
+            (return_statement
+              (string))))))))
+
+================================================================================
+Break, continue and repeat
+================================================================================
+
+def f : IO Unit := do
+  for h : i in [0:5] do
+    if i == 2 then continue
+    if i == 4 then break
+  repeat do
+    b := b - 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (application
+        (identifier)
+        (identifier))
+      (do_expression
+        (block
+          (for_statement
+            (identifier)
+            (identifier)
+            (range
+              (number)
+              (number))
+            (block
+              (if_expression
+                (binary_expression
+                  (identifier)
+                  (number))
+                (continue_statement))
+              (if_expression
+                (binary_expression
+                  (identifier)
+                  (number))
+                (break_statement))))
+          (repeat_statement
+            (do_expression
+              (block
+                (assignment
+                  (identifier)
+                  (binary_expression
+                    (identifier)
+                    (number)))))))))))
+
+================================================================================
+Try, catch and finally
+================================================================================
+
+def grep (files : List String) : IO Unit := do
+  for filename in files do
+    try
+      let contents ← IO.FS.readFile filename
+      IO.println contents
+    catch _ =>
+      errorOccurred := true
+    finally
+      pure ()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (application
+          (identifier)
+          (identifier)))
+      (application
+        (identifier)
+        (identifier))
+      (do_expression
+        (block
+          (for_statement
+            (identifier)
+            (identifier)
+            (block
+              (try_statement
+                (block
+                  (let_statement
+                    (identifier)
+                    (application
+                      (identifier)
+                      (identifier)))
+                  (application
+                    (identifier)
+                    (identifier)))
+                (catch_clause
+                  (hole)
+                  (block
+                    (assignment
+                      (identifier)
+                      (identifier))))
+                (finally_clause
+                  (block
+                    (application
+                      (identifier)
+                      (unit))))))))))))
+
+================================================================================
+Let with a fallback and if let
+================================================================================
+
+def answer (words : List String) : Option Int := do
+  let ("What" :: "is" :: tokens) := words | none
+  if let some n := tokens.head? then
+    return n.toInt!
+  none
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (application
+          (identifier)
+          (identifier)))
+      (application
+        (identifier)
+        (identifier))
+      (do_expression
+        (block
+          (let_statement
+            (parenthesized_expression
+              (binary_expression
+                (string)
+                (binary_expression
+                  (string)
+                  (identifier))))
+            (identifier)
+            (identifier))
+          (if_expression
+            (application
+              (identifier)
+              (identifier))
+            (identifier)
+            (block
+              (return_statement
+                (identifier))))
+          (identifier))))))

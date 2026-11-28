@@ -1,0 +1,98 @@
+================================================================================
+Numbers
+================================================================================
+
+def a := [1, 1_000_000_000, 0.25, 0xff, 1e9]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (list
+        (number)
+        (number)
+        (number)
+        (number)
+        (number)))))
+
+================================================================================
+Strings and characters
+================================================================================
+
+def a := ("One for you\n", 'a', '\'', ' ')
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (tuple
+        (string)
+        (char)
+        (char)
+        (char)))))
+
+================================================================================
+Interpolated strings
+================================================================================
+
+def a := s!"{c}{"".pushn ' ' (2 * n + 1)}{c} and {name.getD "you"}"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (interpolated_string
+        (interpolation
+          (identifier))
+        (interpolation
+          (application
+            (projection
+              (string)
+              (field))
+            (char)
+            (parenthesized_expression
+              (binary_expression
+                (binary_expression
+                  (number)
+                  (identifier))
+                (number)))))
+        (interpolation
+          (identifier))
+        (string_content)
+        (interpolation
+          (application
+            (identifier)
+            (string)))))))
+
+================================================================================
+Lists, arrays and anonymous constructors
+================================================================================
+
+def a := (#[ #[], #[1] ], [], ⟨1, by decide⟩, [a, b,], ∅)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (tuple
+        (array
+          (array)
+          (array
+            (number)))
+        (list)
+        (anonymous_constructor
+          (number)
+          (by_tactic
+            (tactic)))
+        (list
+          (identifier)
+          (identifier))
+        (empty_set)))))

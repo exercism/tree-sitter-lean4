@@ -1,0 +1,38 @@
+{
+  "grammars": [
+    {
+      "name": "lean",
+      "camelcase": "Lean",
+      "title": "Lean",
+      "scope": "source.lean",
+      "path": ".",
+      "file-types": [
+        "lean"
+      ],
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm",
+      "injection-regex": "^lean$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for Lean 4, used by Exercism's representer",
+    "authors": [
+      {
+        "name": "Exercism"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/exercism/tree-sitter-lean4"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

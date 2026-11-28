@@ -1,0 +1,332 @@
+================================================================================
+Definition with parameters
+================================================================================
+
+def add (clock : Clock) (minute : Int) : Clock :=
+  create (Int.ofNat clock.hour.val) minute
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (block
+        (application
+          (identifier)
+          (parenthesized_expression
+            (application
+              (identifier)
+              (identifier)))
+          (identifier))))))
+
+================================================================================
+Definition by pattern matching
+================================================================================
+
+def twoFer : Option String -> String
+  |  none => "One for you, one for me."
+  |  some person => s!"One for {person}, one for me."
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (application
+          (identifier)
+          (identifier))
+        (identifier))
+      (match_alternatives
+        (match_alternative
+          (identifier)
+          (string))
+        (match_alternative
+          (application
+            (identifier)
+            (identifier))
+          (interpolated_string
+            (string_content)
+            (interpolation
+              (identifier))
+            (string_content)))))))
+
+================================================================================
+Attributes and modifiers
+================================================================================
+
+@[inline] private partial def go {α} [Inhabited α] (n : Nat := 0) : Nat := n
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (attributes
+      (attribute
+        (identifier)))
+    (modifier)
+    (modifier)
+    (definition
+      (identifier)
+      (implicit_binder
+        (identifier))
+      (instance_binder
+        (application
+          (identifier)
+          (identifier)))
+      (explicit_binder
+        (identifier)
+        (identifier)
+        (number))
+      (identifier)
+      (identifier))))
+
+================================================================================
+Let bindings in term mode
+================================================================================
+
+def squareOfSum (number : Nat) : Nat :=
+  let s := number * (number + 1) / 2
+  let (a, b) := pair
+  let add (acc : Nat) (die : Nat) : Nat :=
+    acc + die
+  s * s
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (block
+        (let_statement
+          (identifier)
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (parenthesized_expression
+                (binary_expression
+                  (identifier)
+                  (number))))
+            (number)))
+        (let_statement
+          (tuple
+            (identifier)
+            (identifier))
+          (identifier))
+        (let_statement
+          (application
+            (identifier)
+            (type_ascription
+              (identifier)
+              (identifier))
+            (type_ascription
+              (identifier)
+              (identifier)))
+          (identifier)
+          (block
+            (binary_expression
+              (identifier)
+              (identifier))))
+        (binary_expression
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Where clause
+================================================================================
+
+def isArmstrongNumber (number : Nat) : Bool :=
+  number == digits.length
+  where
+    digits := toDigits number
+    helper (s : String) : Nat := s.length
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (block
+        (binary_expression
+          (identifier)
+          (identifier)))
+      (where_clause
+        (where_declaration
+          (identifier)
+          (application
+            (identifier)
+            (identifier)))
+        (where_declaration
+          (identifier)
+          (explicit_binder
+            (identifier)
+            (identifier))
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Termination and decreasing proofs
+================================================================================
+
+def log2Floor (n : Nat) : Nat :=
+  if n ≤ 1 then 0 else log2Floor (n / 2) + 1
+termination_by n
+decreasing_by exact Nat.div_lt_self (by omega) (by omega)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (block
+        (if_expression
+          (binary_expression
+            (identifier)
+            (number))
+          (number)
+          (binary_expression
+            (application
+              (identifier)
+              (parenthesized_expression
+                (binary_expression
+                  (identifier)
+                  (number))))
+            (number))))
+      (termination_by
+        (identifier))
+      (decreasing_by
+        (tactic)))))
+
+================================================================================
+Anonymous functions
+================================================================================
+
+def f := xs.map fun x => x + 1 |>.filter (fun (a, b) c => a != b)
+def g := dna.map fun
+  | 'G' => 'C'
+  | c => c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (application
+        (identifier)
+        (fun
+          (identifier)
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (number))
+            (application
+              (identifier)
+              (parenthesized_expression
+                (fun
+                  (tuple
+                    (identifier)
+                    (identifier))
+                  (identifier)
+                  (binary_expression
+                    (identifier)
+                    (identifier))))))))))
+  (declaration
+    (definition
+      (identifier)
+      (application
+        (identifier)
+        (fun
+          (match_alternatives
+            (match_alternative
+              (char)
+              (char))
+            (match_alternative
+              (identifier)
+              (identifier))))))))
+
+================================================================================
+Let rec
+================================================================================
+
+def reverse (value : String) : String :=
+  let rec helper (l : List Char) (reversed : List Char) := match l with
+  | [] => reversed
+  | (first :: rest) => helper rest (first :: reversed)
+
+  (helper value.toList []).asString
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier))
+      (identifier)
+      (block
+        (let_statement
+          (application
+            (identifier)
+            (type_ascription
+              (identifier)
+              (application
+                (identifier)
+                (identifier)))
+            (type_ascription
+              (identifier)
+              (application
+                (identifier)
+                (identifier))))
+          (match_expression
+            (match_discriminant
+              (identifier))
+            (match_alternatives
+              (match_alternative
+                (list)
+                (identifier))
+              (match_alternative
+                (parenthesized_expression
+                  (binary_expression
+                    (identifier)
+                    (identifier)))
+                (application
+                  (identifier)
+                  (identifier)
+                  (parenthesized_expression
+                    (binary_expression
+                      (identifier)
+                      (identifier))))))))
+        (projection
+          (parenthesized_expression
+            (application
+              (identifier)
+              (identifier)
+              (list)))
+          (field))))))

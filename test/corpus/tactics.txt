@@ -1,0 +1,86 @@
+================================================================================
+Inline tactic
+================================================================================
+
+theorem foo : 1 = 1 := by rfl
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (number)
+        (number))
+      (by_tactic
+        (tactic)))))
+
+================================================================================
+Tactic block
+================================================================================
+
+def divIntInt (n m : Int) : RationalNumber := by
+  by_cases hm : m = 0
+  · exact ⟨0, 1, by decide⟩
+  · exact reduce (n * m.sign) m.natAbs
+  induction l with
+  | nil => rfl
+  | cons x xs ih =>
+    simp only [Extra.custom_reverse, ih]
+  simpa [h]
+  using h₁
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (explicit_binder
+        (identifier)
+        (identifier)
+        (identifier))
+      (identifier)
+      (by_tactic
+        (tactic_block
+          (tactic)
+          (tactic)
+          (tactic)
+          (tactic)
+          (tactic))))))
+
+================================================================================
+Have with a proof
+================================================================================
+
+def f := 
+  have h : c < size := by grind
+  have : hi.val = b := by simp [h_bval]
+  show c < array.size from h_c
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (block
+        (have_statement
+          (identifier)
+          (binary_expression
+            (identifier)
+            (identifier))
+          (by_tactic
+            (tactic)))
+        (have_statement
+          (binary_expression
+            (identifier)
+            (identifier))
+          (by_tactic
+            (tactic)))
+        (show_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (identifier))))))

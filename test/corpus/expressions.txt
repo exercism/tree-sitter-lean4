@@ -1,0 +1,318 @@
+================================================================================
+Operators
+================================================================================
+
+def f := a + b * c - d / e % f ^ g == h && !i || j ≤ k ∧ l ∈ m
+def g := x :: xs ++ ys >>= fun rs => .ok rs
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_expression
+                  (identifier)
+                  (identifier)))
+              (binary_expression
+                (binary_expression
+                  (identifier)
+                  (identifier))
+                (binary_expression
+                  (identifier)
+                  (identifier))))
+            (identifier))
+          (unary_expression
+            (identifier)))
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (binary_expression
+            (identifier)
+            (identifier))))))
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (identifier)
+            (identifier))
+          (identifier))
+        (fun
+          (identifier)
+          (application
+            (dot_identifier)
+            (identifier)))))))
+
+================================================================================
+Pipelines
+================================================================================
+
+def g := phrase.chars.filter (·.isAlphanum) |>.map (·.toLower |> conv) |> .join
+def h := some <| f $ x
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (application
+            (identifier)
+            (parenthesized_expression
+              (projection
+                (cdot)
+                (field))))
+          (application
+            (identifier)
+            (parenthesized_expression
+              (binary_expression
+                (projection
+                  (cdot)
+                  (field))
+                (identifier)))))
+        (dot_identifier))))
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Projections and indexing
+================================================================================
+
+def f := (grains 64).get! + xs[i]! + 'a'.toNat + array[c]'h_c + arr[i]?
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (binary_expression
+          (binary_expression
+            (binary_expression
+              (projection
+                (parenthesized_expression
+                  (application
+                    (identifier)
+                    (number)))
+                (field))
+              (index_expression
+                (identifier)
+                (identifier)))
+            (projection
+              (char)
+              (field)))
+          (index_expression
+            (identifier)
+            (identifier)
+            (identifier)))
+        (index_expression
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Named arguments
+================================================================================
+
+def f := phrase.foldl (init := ("", true)) fun (acc, c) d => acc
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (application
+        (identifier)
+        (named_argument
+          (identifier)
+          (tuple
+            (string)
+            (identifier)))
+        (fun
+          (tuple
+            (identifier)
+            (identifier))
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Ranges
+================================================================================
+
+def f := for i in [a:b] do
+  for j in [:n] do
+    for k in ('a'...='z') do
+      pure ()
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (application
+        (identifier)
+        (identifier)
+        (identifier)
+        (range
+          (identifier)
+          (identifier))
+        (do_expression
+          (block
+            (for_statement
+              (identifier)
+              (range
+                (identifier))
+              (block
+                (for_statement
+                  (identifier)
+                  (parenthesized_expression
+                    (binary_expression
+                      (char)
+                      (char)))
+                  (block
+                    (application
+                      (identifier)
+                      (unit))))))))))))
+
+================================================================================
+Type ascriptions, subtypes and arrows
+================================================================================
+
+def Positive := { x : Nat // 0 < x }
+def f : (sides : List Float) → Bool := fun _ => (0 : Int) > 1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (subtype
+        (identifier)
+        (identifier)
+        (binary_expression
+          (number)
+          (identifier)))))
+  (declaration
+    (definition
+      (identifier)
+      (binary_expression
+        (type_ascription
+          (identifier)
+          (application
+            (identifier)
+            (identifier)))
+        (identifier))
+      (fun
+        (hole)
+        (binary_expression
+          (type_ascription
+            (number)
+            (identifier))
+          (number))))))
+
+================================================================================
+Structure instances
+================================================================================
+
+def f := { real := n.toFloat, imag := 0.0 }
+def g := { z with imag := -z.imag }
+def h := { row, col, h }
+def i := ({ front := xs, back := [] : Deque α }, {})
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (structure_instance
+        (field_assignment
+          (identifier)
+          (identifier))
+        (field_assignment
+          (identifier)
+          (number)))))
+  (declaration
+    (definition
+      (identifier)
+      (structure_instance
+        (identifier)
+        (field_assignment
+          (identifier)
+          (unary_expression
+            (identifier))))))
+  (declaration
+    (definition
+      (identifier)
+      (structure_instance
+        (identifier)
+        (identifier)
+        (identifier))))
+  (declaration
+    (definition
+      (identifier)
+      (tuple
+        (structure_instance
+          (field_assignment
+            (identifier)
+            (identifier))
+          (field_assignment
+            (identifier)
+            (list)
+            (application
+              (identifier)
+              (identifier))))
+        (structure_instance)))))
+
+================================================================================
+Bind arrows in expressions
+================================================================================
+
+def f : IO Nat := do
+  list.size.set ((← list.size.get) + 1)
+  return ⟨ <-product, factors ⟩
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (definition
+      (identifier)
+      (application
+        (identifier)
+        (identifier))
+      (do_expression
+        (block
+          (application
+            (identifier)
+            (parenthesized_expression
+              (binary_expression
+                (parenthesized_expression
+                  (unary_expression
+                    (identifier)))
+                (number))))
+          (return_statement
+            (anonymous_constructor
+              (unary_expression
+                (identifier))
+              (identifier))))))))

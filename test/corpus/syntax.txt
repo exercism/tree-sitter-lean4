@@ -1,0 +1,101 @@
+================================================================================
+Syntax and macro rules
+================================================================================
+
+syntax "*[[" term,* "]]" : term
+
+macro_rules
+  | `(*[[ $[$cs],* ]]) =>
+    match cs.toList with
+    | [c1] => `($c1)
+    | _ => `(0)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (syntax_command
+    (string)
+    (identifier)
+    (string)
+    (identifier))
+  (macro_rules
+    (match_alternatives
+      (match_alternative
+        (syntax_quotation)
+        (block
+          (match_expression
+            (match_discriminant
+              (identifier))
+            (match_alternatives
+              (match_alternative
+                (list
+                  (identifier))
+                (syntax_quotation))
+              (match_alternative
+                (hole)
+                (syntax_quotation)))))))))
+
+================================================================================
+Declared syntax categories and user commands
+================================================================================
+
+declare_syntax_cat graph_attr
+syntax (name := graphAttr) "[" ident "=" term "]" : graph_attr
+syntax "register_colors " "[" (ident ":=" num),* "]" : command
+
+register_colors [
+  black  := 0,
+  brown  := 1
+]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declare_syntax_cat
+    (identifier))
+  (syntax_command
+    (named_argument
+      (identifier)
+      (identifier))
+    (string)
+    (identifier)
+    (string)
+    (identifier)
+    (string)
+    (identifier))
+  (syntax_command
+    (string)
+    (string)
+    (identifier)
+    (string)
+    (identifier)
+    (string)
+    (identifier))
+  (user_command
+    (identifier)
+    (list
+      (field_assignment
+        (identifier)
+        (number))
+      (field_assignment
+        (identifier)
+        (number)))))
+
+================================================================================
+Notation
+================================================================================
+
+notation triangle "(" n ")" => PascalsTriangle.buildRows triangle n
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (notation
+    (identifier)
+    (string)
+    (identifier)
+    (string)
+    (application
+      (identifier)
+      (identifier)
+      (identifier))))
